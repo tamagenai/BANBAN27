@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>先生用：小テスト・試験自動作成ツール｜バンバン！中国語（第9・10課）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;800&family=Noto+Sans+SC:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1" />
+  <style>
+    .exam-layout { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 18px; align-items: start; }
+    @media (max-width: 960px) { .exam-layout { grid-template-columns: 1fr; } }
+    .config-panel { position: sticky; top: 76px; }
+    .lesson-checks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 8px 0 12px; }
+    .check-pill { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 10px; border: 1.5px solid var(--border); background: #fff; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+    .qtype-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 6px; }
+    .qtype-table th, .qtype-table td { padding: 6px 4px; border-bottom: 1px solid var(--border); text-align: left; }
+    .qtype-table input[type="number"] { width: 54px; padding: 4px 6px; border: 1.5px solid var(--border); border-radius: 7px; font-weight: 700; text-align: center; }
+    .total-score-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 10px; background: var(--bunpo-soft); border: 1.5px solid #bdd4f5; font-weight: 800; color: #1d4487; margin: 12px 0; }
+    .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .paper-sheet { background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 28px 32px; box-shadow: var(--shadow); }
+    .paper-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 2.5px solid #1f2937; padding-bottom: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+    .paper-title { font-size: 1.35rem; font-weight: 800; margin: 0; }
+    .paper-meta-boxes { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.85rem; font-weight: 700; }
+    .meta-box { border: 1.5px solid #374151; padding: 5px 12px; border-radius: 6px; min-width: 120px; }
+    .sec-block { margin-bottom: 22px; }
+    .sec-heading { font-size: 1rem; font-weight: 800; background: #f3f6fa; border-left: 5px solid #2b5db0; padding: 7px 12px; margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center; }
+    .q-item { border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: #fff; }
+    .q-row-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .q-prompt { font-size: 1.02rem; font-weight: 700; line-height: 1.55; flex: 1; }
+    .q-actions { display: flex; gap: 4px; flex-shrink: 0; }
+    .q-blank-line { margin-top: 8px; border-bottom: 1px solid #9ca3af; height: 22px; }
+    .q-answer-box { margin-top: 8px; padding: 6px 10px; border-radius: 8px; background: #fff5f5; border: 1px dashed #f56565; color: #b91c1c; font-size: 0.88rem; font-weight: 700; }
+    .q-source-tag { font-size: 0.72rem; font-weight: 700; color: #6b7280; background: #f3f4f6; padding: 2px 7px; border-radius: 999px; margin-left: 6px; }
+    .word-bank { margin: 8px 0 10px; padding: 8px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #f8fafc; font-size: 0.92rem; font-weight: 700; }
+    @media print {
+      body { background: #fff !important; background-image: none !important; }
+      .topbar, .config-panel, .no-print, .q-actions, .footer, .toast { display: none !important; }
+      .container { max-width: none; padding: 0; }
+      .exam-layout { display: block; }
+      .paper-sheet { border: none; box-shadow: none; padding: 6mm 8mm; }
+      .q-item { break-inside: avoid; border: none; border-bottom: 1px dotted #d1d5db; border-radius: 0; padding: 6px 2px; }
+      body.print-student-only .q-answer-box, body.print-student-only .q-source-tag { display: none !important; }
+      body.print-answer-key .q-blank-line { display: none !important; }
+      body.print-answer-key .q-answer-box { display: block !important; }
+    }
+  </style>
+</head>
+<body class="mode-bunpo">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="assets/img/aili.jpg" alt="王爱力" class="brand-mascot" />
+        <div>
+          <div class="brand-title">先生用：小テスト・試験自動作成ツール</div>
+          <div class="brand-sub">『バンバン！中国語』第9課・第10課（PDF印刷・Word出力対応）</div>
+        </div>
+      </div>
+      <div class="topbar-tools">
+        <a href="manual.html?for=teacher" class="btn btn-sm" style="text-decoration:none;">❓ 先生向け使い方</a>
+        <a href="index.html" class="btn btn-sm" style="text-decoration:none;">← 学生用アプリに戻る</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="exam-layout">
+      <aside class="card config-panel">
+        <div class="card-header" style="padding-bottom:10px;margin-bottom:12px;">
+          <div>
+            <h2 class="card-title" style="font-size:1.05rem;">⚙️ 試験の設定</h2>
+            <p class="card-subtitle">範囲と問題数を選んで自動作成</p>
+          </div>
+        </div>
+
+        <label style="display:block;font-size:0.82rem;font-weight:800;margin-bottom:4px;">テスト名</label>
+        <input type="text" id="examTitleInput" class="pw-input" value="『バンバン！中国語』確認テスト" style="margin-bottom:10px;" />
+
+        <label style="font-size:0.82rem;font-weight:800;">出題範囲（第9・10課）</label>
+        <div class="lesson-checks" id="lessonCheckboxes"></div>
+
+        <label style="display:block;font-size:0.82rem;font-weight:800;margin:8px 0 4px;">出題形式・問題数・配点</label>
+        <table class="qtype-table">
+          <thead><tr><th>形式</th><th>問数</th><th>配点</th></tr></thead>
+          <tbody>
+            <tr><td>① 単語（中→日）</td><td><input type="number" id="cnt_zh2ja" min="0" max="20" value="5" /></td><td><input type="number" id="pts_zh2ja" min="1" max="20" value="4" /></td></tr>
+            <tr><td>② 単語（日→中）</td><td><input type="number" id="cnt_ja2zh" min="0" max="20" value="5" /></td><td><input type="number" id="pts_ja2zh" min="1" max="20" value="4" /></td></tr>
+            <tr><td>③ ピンイン→簡体字</td><td><input type="number" id="cnt_py2zh" min="0" max="20" value="4" /></td><td><input type="number" id="pts_py2zh" min="1" max="20" value="5" /></td></tr>
+            <tr><td>④ 文法穴埋め</td><td><input type="number" id="cnt_fill" min="0" max="15" value="4" /></td><td><input type="number" id="pts_fill" min="1" max="20" value="5" /></td></tr>
+            <tr><td>⑤ 語順並べ替え</td><td><input type="number" id="cnt_order" min="0" max="10" value="2" /></td><td><input type="number" id="pts_order" min="1" max="20" value="5" /></td></tr>
+            <tr><td>⑥ 中文和訳</td><td><input type="number" id="cnt_trans" min="0" max="10" value="2" /></td><td><input type="number" id="pts_trans" min="1" max="20" value="5" /></td></tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top:10px;display:flex;flex-direction:column;gap:6px;">
+          <label class="toggle-chip" style="justify-content:flex-start;"><input type="checkbox" id="optShowPyOnZh2Ja" checked /> ①単語(中→日)にピンインを添える</label>
+          <label class="toggle-chip" style="justify-content:flex-start;"><input type="checkbox" id="optWordBank" checked /> ④穴埋めに語群（ヒント）を付ける</label>
+          <select id="optTransSource" class="btn btn-sm" style="width:100%;margin-top:4px;">
+            <option value="both">⑥和訳：本文＋文法例文から出題</option>
+            <option value="dialogue">⑥和訳：本文会話のみ</option>
+            <option value="grammar">⑥和訳：文法例文のみ</option>
+          </select>
+        </div>
+
+        <div class="total-score-bar">
+          <span>合計問題数 / 満点</span>
+          <span id="totalScoreDisplay">22問 / 100点</span>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="btnGenerateExam" style="width:100%;padding:11px;font-size:0.95rem;">🎲 問題を自動で組む（再生成）</button>
+        <div class="export-grid">
+          <button type="button" class="btn btn-sm" id="btnPrintStudent">🖨️ 問題用紙 (印刷/PDF)</button>
+          <button type="button" class="btn btn-sm" id="btnPrintAnswer">✅ 模範解答 (印刷/PDF)</button>
+          <button type="button" class="btn btn-sm" id="btnWordStudent">📄 Word出力 (問題)</button>
+          <button type="button" class="btn btn-sm" id="btnWordAnswer">📄 Word出力 (解答付)</button>
+        </div>
+      </aside>
+
+      <section>
+        <div class="toolbar no-print">
+          <div class="toolbar-group">
+            <strong style="font-size:0.85rem;">プレビュー：</strong>
+            <button type="button" class="btn btn-sm btn-primary" id="btnPreviewStudent">📝 問題用紙モード</button>
+            <button type="button" class="btn btn-sm" id="btnPreviewAnswer">✅ 解答表示モード</button>
+          </div>
+          <span style="font-size:0.78rem;color:var(--text-sub);">💡 各問題の「🔄差替」「✏️編集」「🔊音声」で自由に調整できます</span>
+        </div>
+
+        <div class="paper-sheet" id="examPaper"></div>
+
+        <div class="card no-print" style="margin-top:16px;">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title" style="font-size:1rem;">🎧 選択範囲の公式音声（聞き取りテスト用）</h3>
+              <p class="card-subtitle">第9・10課の公式MP3をここから直接再生できます。</p>
+            </div>
+            <button type="button" class="btn btn-sm" id="btnStopExamAudio">⏹ 停止</button>
+          </div>
+          <div class="toolbar-group" id="examAudioTray"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">『バンバン！中国語』先生用・小テスト自動作成ツール（サーバー不要・完全ローカル処理）</footer>
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data_l9.js?v=1"></script>
+  <script src="js/data_l10.js?v=1"></script>
+  <script src="js/voice.js?v=1"></script>
+  <script src="js/exam_builder.js?v=1"></script>
+</body>
+</html>
