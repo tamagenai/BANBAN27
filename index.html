@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;800&family=Noto+Sans+SC:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=1" />
+  <link rel="stylesheet" href="css/style.css?v=3" />
 </head>
 <body class="mode-kaiwa">
 
@@ -131,8 +131,10 @@
           <div class="toolbar-group">
             <select id="picCategoryFilter" class="btn btn-sm" aria-label="カテゴリ絞り込み"></select>
             <select id="picCountSelect" class="btn btn-sm" aria-label="表示枚数">
-              <option value="6" selected>表示数：6枚</option>
+              <option value="1" selected>表示数：1枚（大きく1枚ずつ）</option>
+              <option value="2">表示数：2枚（大きく2枚ずつ）</option>
               <option value="4">表示数：4枚</option>
+              <option value="6">表示数：6枚</option>
               <option value="8">表示数：8枚</option>
               <option value="all">表示数：すべて</option>
             </select>
@@ -145,6 +147,12 @@
           </div>
         </div>
         <div class="picture-grid" id="pictureGrid"></div>
+        <div class="pic-single-nav" id="picSingleNav" style="display:none;">
+          <button type="button" class="btn btn-primary" id="btnPicPrev">◀ 前の絵</button>
+          <span class="pic-single-counter" id="picSingleCounter">1 / 12</span>
+          <button type="button" class="btn btn-primary" id="btnPicNext">次の絵 ▶</button>
+          <span class="pic-single-keyhint">⌨️ ← / → で切替・Space で表示</span>
+        </div>
       </div>
     </section>
 
@@ -265,6 +273,6 @@
   <script src="js/data_l10.js?v=1"></script>
   <script src="js/illustrations.js?v=1"></script>
   <script src="js/voice.js?v=1"></script>
-  <script src="js/app.js?v=1"></script>
+  <script src="js/app.js?v=3"></script>
 </body>
 </html>
