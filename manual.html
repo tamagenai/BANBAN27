@@ -187,7 +187,7 @@
     <div id="sec-student">
       <div class="card">
         <h2>1. このアプリの基本：3つのステップで9項目をクリア！</h2>
-        <p>上の課切替バーから今日の課（<strong>第1課・第9課・第10課</strong>）を選び、左から右へ <strong>①授業の前 → ②授業中 → ③授業の後</strong> の順に進めます。右上の <code>✅ 学習進捗 ○ / 9</code> が自動で増えていきます。</p>
+        <p>画面上部の <strong>「学習課」セレクトボックス</strong>（または <code>◀ 前の課</code>／<code>次の課 ▶</code>）から今日の課（<strong>第1課・第9課・第10課</strong>）を選び、左から右へ <strong>①授業の前 → ②授業中 → ③授業の後</strong> の順に進めます。右上の <code>✅ 学習進捗 ○ / 9</code> が自動で増えていきます。</p>
         <div class="phase-grid">
           <div class="phase-box p1">
             <strong>📘 ① 授業の前（予習ステップ）</strong><br>
@@ -199,7 +199,7 @@
             <strong>🏫 ② 授業中（教室アクティビティ）</strong><br>
             ・授業で見せる絵（1枚／2枚切替）<br>
             ・5色置き換えボード<br>
-            ・演習ゲーム3種（会話・神経衰弱・ペア採点）
+            ・演習ゲーム3種 ＋ <strong>🌟 2D案内ゲーム</strong>
           </div>
           <div class="phase-box p3">
             <strong>🌙 ③ 授業の後（復習・AI・提出）</strong><br>
@@ -211,7 +211,16 @@
       </div>
 
       <div class="card">
-        <h2>2. 授業中の「演習ゲーム3種」の遊び方</h2>
+        <h2>2. 授業中の「🌟 2D Canvas 案内ゲーム」＆「演習ゲーム3種」の遊び方</h2>
+        <h3>🌟 2D Canvas 聞き取り＆案内ゲーム（第1課・第9課・第10課）</h3>
+        <ol class="step-list">
+          <li><strong>起動方法</strong>：<strong>② 授業中</strong> → <strong>🎮 演習ゲーム3種</strong> の一番上にある <strong><code>🎮 2Dゲームを起動 →</code></strong> を押すと専用画面が開きます。</li>
+          <li><strong>遊び方（ドラッグ ＆ タップ両対応）</strong>：キャラクターが話す中国語を聞いて、当てはまるテーブルへ <strong>キャラクターをドラッグ</strong>（スマホでは <strong>テーブルを直接タップ</strong> でもOK！）して案内します。</li>
+          <li><strong>聞き取り優先モード</strong>：初期設定では音声だけが流れます。聞き取れなかったときは <strong><code>🔊 もう一度聞く</code></strong>、確認したいときは <strong><code>👁️ 文字を見る</code></strong> を押してください（次の問題で自動的に文字が隠れます）。</li>
+          <li><strong>3ラウンド制＆自動記録</strong>：全3ラウンド（計9問）をクリアするとランクと復習リストが表示され、成績は学習アプリのLMS・CSV履歴へ自動記録されます。右上の <code>第1課</code>／<code>第9課</code>／<code>第10課</code> ボタンで他の課のゲームへもすぐ移動できます。</li>
+        </ol>
+
+        <h3>🎮 演習ゲーム3種（状況会話・神経衰弱・ペア採点バトル）</h3>
         <ol class="step-list">
           <li><strong>① 状況会話ミニゲーム</strong>：場面に合う中国語を選んでミッション（全6問）をクリアします。</li>
           <li><strong>② 絵カード神経衰弱</strong>：絵カードと中国語カードをめくってペアを作ります。少ない手数・短いタイムを目指しましょう！</li>
@@ -251,9 +260,9 @@
           <li><strong>基本URL（全課共通）</strong>：<code>https://（ユーザー名）.github.io/（リポジトリ名）/</code></li>
           <li><strong>特定の課を直接開かせるURL</strong>：
             <ul>
-              <li>第1課：<code>.../?lesson=1</code></li>
-              <li>第9課：<code>.../?lesson=9</code></li>
-              <li>第10課：<code>.../?lesson=10</code></li>
+              <li>第1課：<code>.../?lesson=1</code>（2Dゲーム直リンク：<code>.../game.html?lesson=1</code>）</li>
+              <li>第9課：<code>.../?lesson=9</code>（2Dゲーム直リンク：<code>.../game.html?lesson=9</code>）</li>
+              <li>第10課：<code>.../?lesson=10</code>（2Dゲーム直リンク：<code>.../game.html?lesson=10</code>）</li>
             </ul>
           </li>
           <li><strong>先生向けマニュアルのブックマーク</strong>：<code>.../manual.html?for=teacher</code></li>
@@ -261,12 +270,10 @@
       </div>
 
       <div class="card">
-        <h2>2. 教室プロジェクターでの「🖼️ 授業で見せる絵」活用術</h2>
+        <h2>2. 教室プロジェクターでの「🖼️ 授業で見せる絵」＆「🌟 2D案内ゲーム」活用術</h2>
         <ul class="step-list">
-          <li>初期表示は教室の後方からも見やすい <strong><code>表示数：1枚（大きく1枚ずつ）</code></strong> になっています。</li>
-          <li>2つの表現を見比べたいときは <strong><code>表示数：2枚（大きく2枚ずつ）</code></strong> に切り替えられます。</li>
-          <li>右上の <strong><code>⛶ 全画面で映す</code></strong> を押すと、余分なメニューが消えてスライド同様に大きく投影できます。</li>
-          <li><strong>キーボード／プレゼンター操作</strong>：<code>←</code> / <code>→</code> キーで前後の絵へ移動、<code>Space</code> キーで中国語の表示切替＆自動読み上げができます。</li>
+          <li><strong>授業で見せる絵</strong>：初期表示は教室の後方からも見やすい <strong><code>表示数：1枚（大きく1枚ずつ）</code></strong>。2つの表現を比べる際は <strong><code>表示数：2枚</code></strong>、右上の <strong><code>⛶ 全画面で映す</code></strong> でスライド同様に投影できます（<code>←</code>/<code>→</code> で切替、<code>Space</code> で表示＆読み上げ）。</li>
+          <li><strong>2D Canvas 案内ゲーム</strong>：授業冒頭の5分間ウォーミングアップや、文法導入後の聞き取り定着ゲームとして最適です。初期設定は<strong>音声のみ（文字OFF）</strong>のため、学生のリスニング力を自然に鍛えられます。</li>
         </ul>
       </div>
 
@@ -278,22 +285,22 @@
             <tr><td>授業前（予習）</td><td>📘 ① 授業の前</td><td>単語カード＋1分文法＋確認クイズ（60%以上）を各自実施</td></tr>
             <tr><td>導入（15分）</td><td>🖼️ 見せる絵（1枚/2枚）</td><td>プロジェクター投影で絵を見て口頭発話 → タップで正解＆音声確認</td></tr>
             <tr><td>展開（20分）</td><td>⚡ 置き換えボード</td><td>色分けスロットを入れ替えながらクラス全体で速問即答練習</td></tr>
-            <tr><td>ペア活動（30分）</td><td>🎮 演習ゲーム3種</td><td>状況会話・神経衰弱で慣れた後、ペア採点バトル（A・B役交代）</td></tr>
+            <tr><td>ゲーム・ペア活動（30分）</td><td>🌟 2Dゲーム＆演習3種</td><td><strong>2D案内ゲーム</strong>で聞き取り競争 → 状況会話・神経衰弱・ペア採点バトル</td></tr>
             <tr><td>定着・提出（授業後）</td><td>🌙 ③ 授業の後</td><td>台本スピーキング → AIロールプレイ／作文添削 → LMSへ一括コピー提出</td></tr>
           </tbody>
         </table>
         <div class="tip">
           <strong>サーバー費0円・個人情報安全な成績回収：</strong><br>
-          学生には <code>📤 大学LMS提出用レポートを一括コピー</code> で大学の既存LMS（Classroom / Moodle / Teams）へ提出させます。また、先生の端末で口頭試問や巡回採点を行う場合は <code>📥 学習＆採点履歴をCSVダウンロード（Excel対応）</code> で、<strong>予習クイズ・状況会話・神経衰弱・ペア採点</strong>をまとめてExcelに取り込めます。
+          学生には <code>📤 大学LMS提出用レポートを一括コピー</code> で大学の既存LMS（Classroom / Moodle / Teams）へ提出させます。また、先生の端末で口頭試問や巡回採点を行う場合は <code>📥 学習＆採点履歴をCSVダウンロード（Excel対応）</code> で、<strong>予習クイズ・2D案内ゲーム・状況会話・神経衰弱・ペア採点</strong>をまとめてExcelに取り込めます。
         </div>
       </div>
 
       <div class="card">
         <h2>4. 今後、第2課〜第8課を追加する方法（共通テンプレート構造）</h2>
-        <p>このアプリは「プログラム本体（<code>js/app.js</code>）」と「各課のデータ（<code>js/data_l1.js</code> 等）」が完全に分離しています。</p>
+        <p>このアプリは「プログラム本体（<code>js/app.js</code> / <code>js/canvas_game_kit.js</code>）」と「各課のデータ（<code>js/data_l1.js</code> / <code>js/canvas_games_data.js</code>）」が完全に分離しています。</p>
         <ol class="step-list">
-          <li><code>js/data_l1.js</code> をコピーして <code>js/data_l2.js</code> を作り、中身を第2課の単語・文法・クイズ・置き換え・ゲームデータに差し替えます。</li>
-          <li><code>index.html</code> の下部で <code>&lt;script src="js/data_l2.js"&gt;&lt;/script&gt;</code> を1行読み込むだけで、上部の課切替バー・3ステップ学習・演習ゲーム3種・LMS提出まですべて自動で有効になります。</li>
+          <li><code>js/data_l1.js</code> をコピーして <code>js/data_l2.js</code> を作り、<code>index.html</code> に1行追加するだけで学習アプリの全機能が自動で有効になります。</li>
+          <li><code>js/canvas_games_data.js</code> に新しい課のテーブル・問題データを追記するだけで、2D案内ゲームも自動的にヘッダーへ追加されます。</li>
         </ol>
       </div>
     </div>
