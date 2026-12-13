@@ -219,21 +219,38 @@
   function renderLessonSwitcher() {
     const sw = document.getElementById("lesson-switcher");
     if (!sw) return;
-    sw.innerHTML = LESSON_NUMS.map((n) => {
+    const curIdx = LESSON_NUMS.indexOf(state.lessonNum);
+    const hasPrev = curIdx > 0;
+    const hasNext = curIdx >= 0 && curIdx < LESSON_NUMS.length - 1;
+
+    const optionsHtml = LESSON_NUMS.map((n) => {
       const item = LESSONS[n];
-      const active = n === state.lessonNum ? "active" : "";
       const done = getLessonDoneCount(n);
-      return `<button type="button" class="lesson-tab-card ${active}" data-lnum="${n}">
-        <div>
-          <span class="lesson-tab-num">📘 ${esc(item.meta.lessonLabel)}</span>
-          <span class="lesson-tab-zh">${esc(item.meta.titleZh)}</span>
-        </div>
-        <span class="lesson-tab-prog">${done} / 9</span>
-      </button>`;
+      const sel = n === state.lessonNum ? "selected" : "";
+      return `<option value="${n}" ${sel}>${esc(item.meta.lessonLabel)}：${esc(item.meta.titleZh)}［進捗 ${done}/9］</option>`;
     }).join("");
 
-    sw.querySelectorAll("[data-lnum]").forEach((btn) => {
-      btn.addEventListener("click", () => selectLesson(Number(btn.dataset.lnum)));
+    sw.innerHTML = `
+      <div class="lesson-select-group">
+        <label class="lesson-select-label" for="sel-lesson-picker">📚 学習課を選ぶ：</label>
+        <select id="sel-lesson-picker" class="lesson-select-box" aria-label="学習課を選択">
+          ${optionsHtml}
+        </select>
+      </div>
+      <div class="lesson-nav-btns">
+        <button type="button" class="btn btn-sm" id="btn-lesson-prev" ${hasPrev ? "" : "disabled style=\"opacity:0.45;cursor:default;\""}>◀ 前の課</button>
+        <button type="button" class="btn btn-sm" id="btn-lesson-next" ${hasNext ? "" : "disabled style=\"opacity:0.45;cursor:default;\""}>次の課 ▶</button>
+      </div>
+    `;
+
+    sw.querySelector("#sel-lesson-picker")?.addEventListener("change", (e) => {
+      selectLesson(Number(e.target.value));
+    });
+    sw.querySelector("#btn-lesson-prev")?.addEventListener("click", () => {
+      if (hasPrev) selectLesson(LESSON_NUMS[curIdx - 1]);
+    });
+    sw.querySelector("#btn-lesson-next")?.addEventListener("click", () => {
+      if (hasNext) selectLesson(LESSON_NUMS[curIdx + 1]);
     });
   }
 
