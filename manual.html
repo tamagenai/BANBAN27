@@ -3,128 +3,322 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>使い方マニュアル（学生・先生向け）｜バンバン！中国語</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;800&family=Noto+Sans+SC:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=1" />
+  <title>使い方マニュアル｜バンバン！中国語（TODO型・3フェーズ統合版）</title>
   <style>
-    .manual-tabs { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
-    .manual-tab-btn { flex: 1; min-width: 200px; padding: 14px 18px; border-radius: 14px; border: 2px solid var(--border); background: #fff; font-size: 1rem; font-weight: 800; cursor: pointer; }
-    .manual-tab-btn.active-student { background: #d95f2b; border-color: #d95f2b; color: #fff; }
-    .manual-tab-btn.active-teacher { background: #2b5db0; border-color: #2b5db0; color: #fff; }
-    .step-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
-    .step-card { background: #fffdfb; border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; }
-    .step-num { display: inline-block; background: var(--primary); color: #fff; font-size: 0.76rem; font-weight: 800; padding: 2px 10px; border-radius: 999px; margin-bottom: 6px; }
-    .step-card h3 { margin: 0 0 6px; font-size: 0.96rem; }
-    .step-card p { margin: 0; font-size: 0.85rem; line-height: 1.6; color: var(--text-sub); }
-    .guide-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 8px; }
-    .guide-table th, .guide-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; line-height: 1.6; }
-    .guide-table th { background: var(--primary-soft); color: var(--primary-dark); width: 24%; }
+    :root {
+      --p1: #0f766e;
+      --p2: #ea580c;
+      --p3: #4f46e5;
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --border: #dfe5ef;
+      --text: #162133;
+      --sub: #4b5d73;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.02rem;
+      color: var(--p2);
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ffedd5;
+    }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.84rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--p2); color: var(--p2); }
+    .btn-print { background: var(--p2); border-color: var(--p2); color: #fff; }
+    .btn-print:hover { background: #c2410c; color: #fff; }
+
+    .wrap { max-width: 920px; margin: 22px auto 64px; padding: 0 18px; }
+
+    .role-tabs { display: flex; gap: 10px; margin-bottom: 18px; }
+    .role-tab {
+      flex: 1;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-weight: 900;
+      font-size: 0.98rem;
+      color: var(--sub);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .role-tab[aria-selected="true"] {
+      background: var(--p1);
+      border-color: var(--p1);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+    .role-tab.teacher[aria-selected="true"] {
+      background: var(--p3);
+      border-color: var(--p3);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 26px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(15, 25, 45, 0.05);
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.14rem;
+      color: var(--p2);
+      border-bottom: 2px solid #ffedd5;
+      padding-bottom: 6px;
+    }
+    .card h3 { margin: 14px 0 6px; font-size: 0.98rem; }
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .phase-box {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.88rem;
+    }
+    .phase-box.p1 { border-left: 5px solid var(--p1); background: #f0fdfa; }
+    .phase-box.p2 { border-left: 5px solid var(--p2); background: #fff7ed; }
+    .phase-box.p3 { border-left: 5px solid var(--p3); background: #eef2ff; }
+    .step-list { padding-left: 20px; margin: 8px 0; }
+    .step-list li { margin-bottom: 6px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.88rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th { background: #fff7ed; color: #9a3412; }
+    .tip {
+      background: #f0fdfa;
+      border-left: 4px solid var(--p1);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin: 10px 0;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.86em;
+    }
+    .hidden { display: none; }
+
     @media print {
-      body { background: #fff !important; background-image: none !important; }
-      .topbar, .manual-tabs, .no-print, .footer, .toast { display: none !important; }
-      .container { max-width: none; padding: 0; }
-      .card { box-shadow: none; break-inside: avoid; border: 1px solid #cbd5e1; }
+      .topbar, .role-tabs, .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; break-inside: avoid; }
     }
   </style>
 </head>
-<body class="mode-kaiwa">
-
+<body>
   <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <img src="assets/img/narumi.jpg" alt="田中成美" class="brand-mascot" id="manualMascot" />
-        <div>
-          <div class="brand-title">バンバン！中国語｜使い方マニュアル</div>
-          <div class="brand-sub">はじめて使う学生のみなさん・先生方向けガイド（第9・10課）</div>
-        </div>
-      </div>
-      <div class="topbar-tools">
-        <button type="button" class="btn btn-sm btn-primary" id="btnPrintManual">🖨️ このページを印刷 / PDF保存</button>
-        <a href="index.html" class="btn btn-sm" style="text-decoration:none;">📖 学習アプリへ</a>
-        <a href="teacher_exam.html" class="btn btn-sm" style="text-decoration:none;">📝 先生用テスト作成へ</a>
-      </div>
+    <div class="brand">
+      <img src="assets/img/narumi.jpg" alt="バンバン中国語" />
+      <span>📘 『バンバン！中国語』TODO型・3フェーズ統合版 マニュアル</span>
+    </div>
+    <div class="nav-actions">
+      <button type="button" class="btn btn-print" onclick="window.print()">🖨️ このページを印刷 / PDF保存</button>
+      <a href="index.html" class="btn">⚡ 学習アプリに戻る</a>
     </div>
   </header>
 
-  <main class="container">
-    <div class="manual-tabs no-print">
-      <button type="button" class="manual-tab-btn active-student" id="tabStudent">🎓 学生のみなさん向けガイド</button>
-      <button type="button" class="manual-tab-btn" id="tabTeacher">👩‍🏫 先生方向けガイド（授業活用・試験作成）</button>
+  <main class="wrap">
+    <div class="role-tabs" role="tablist">
+      <button type="button" class="role-tab" id="tab-student" role="tab" aria-selected="true">🎓 学生向けガイド</button>
+      <button type="button" class="role-tab teacher" id="tab-teacher" role="tab" aria-selected="false">👩‍🏫 先生向けガイド（授業進行・投影・LMS回収）</button>
     </div>
 
-    <section id="secStudent">
-      <div class="lesson-hero">
-        <div>
-          <span class="hero-badge">🎓 学生向け クイックガイド</span>
-          <h1 class="hero-zh" style="font-size:1.45rem;">『バンバン！中国語』5技能Webアプリの使い方</h1>
-          <p class="hero-ja">「聞く・話す・読む・書く・訳す」＋状況ミニゲームで楽しく定着！ログイン不要ですぐ使えます。</p>
+    <!-- ================= 学生向け ================= -->
+    <div id="sec-student">
+      <div class="card">
+        <h2>1. このアプリの基本：3つのフェーズで9つのTODOをクリア！</h2>
+        <p>上の課切替バーから今日の課（<strong>第1課・第9課・第10課</strong>）を選び、左から右へ <strong>①授業の前 → ②授業中 → ③授業の後</strong> の順に進めます。右上の <code>✅ TODO達成 ○ / 9</code> が自動で増えていきます。</p>
+        <div class="phase-grid">
+          <div class="phase-box p1">
+            <strong>📘 ① 授業の前（予習）</strong><br>
+            ・品詞色分けの単語カード（音声）<br>
+            ・1分文法ポイント<br>
+            ・確認クイズ10問（60点以上でクリア）
+          </div>
+          <div class="phase-box p2">
+            <strong>🏫 ② 授業中（教室）</strong><br>
+            ・授業で見せる絵（1枚／2枚切替）<br>
+            ・5色置き換えボード<br>
+            ・汎用ゲーム3種（会話・神経衰弱・ペア採点）
+          </div>
+          <div class="phase-box p3">
+            <strong>🌙 ③ 授業の後（復習・提出）</strong><br>
+            ・4段階スピーキング（台本で話す）<br>
+            ・AIロールプレイ＆AI作文添削<br>
+            ・Can-Do・不明点メモ・LMS提出
+          </div>
         </div>
-        <img src="assets/img/l9_scene.jpg" alt="場面イラスト" class="hero-scene-img" />
       </div>
 
-      <article class="card">
-        <div class="card-header"><h2 class="card-title">📱 7つのタブの活用ガイド</h2></div>
-        <table class="guide-table">
+      <div class="card">
+        <h2>2. 授業中の「汎用ゲーム3種」の遊び方</h2>
+        <ol class="step-list">
+          <li><strong>① 状況会話ミニゲーム</strong>：場面に合う中国語を選んでミッション（全6問）をクリアします。</li>
+          <li><strong>② 絵カード神経衰弱</strong>：絵カードと中国語カードをめくってペアを作ります。少ない手数・短いタイムを目指しましょう！</li>
+          <li><strong>③ 🏆 ペア採点バトル</strong>：隣の席の人と1台のスマホ・PCを共有し、A役が速問＆ワンタップ採点、B役が制限時間内に即答します。
+            <table>
+              <thead><tr><th>ボタン</th><th>点数</th><th>目安</th></tr></thead>
+              <tbody>
+                <tr><td>🌟 ◎ 即答</td><td><strong>3点</strong></td><td>時間内に詰まらず自然に言えた</td></tr>
+                <tr><td>👍 ○ 言えた</td><td><strong>2点</strong></td><td>少し考えたがヒントなしで言えた</td></tr>
+                <tr><td>💡 △ ヒント</td><td><strong>1点</strong></td><td>ヒントや言い直しで何とか言えた</td></tr>
+                <tr><td>🔁 ✕ 要復習</td><td><strong>0点</strong></td><td>言えなかった（後でもう一度練習）</td></tr>
+              </tbody>
+            </table>
+          </li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>3. AI会話・AI作文添削と、大学LMSへの提出方法</h2>
+        <ol class="step-list">
+          <li><strong>🤖 AI会話＆作文添削</strong> タブで、課専用のプロンプトを <code>📋 コピー</code> し、普段使っている <strong>ChatGPT / Gemini / Claude</strong> に貼り付けて練習・添削してもらいます。</li>
+          <li>AIから返ってきた添削コメントをアプリ内の「フィードバック欄」に貼り付けて保存します。</li>
+          <li>最後に <strong>📤 Can-Do・不明点・LMS提出</strong> タブを開き、<strong>学籍番号・氏名・Can-Do4段階評価・先生へのわからないところメモ</strong> を入力します。</li>
+          <li><strong><code>📤 大学LMS提出用レポートを一括コピー</code></strong> を押し、大学の提出先（Google Classroom / Moodle / Teams 等）の回答欄にそのまま貼り付けて提出完了です！</li>
+        </ol>
+        <div class="tip">
+          <strong>安心ポイント：</strong> 入力したデータやTODO達成状況は、お使いのブラウザ内だけに自動保存されます（第1課・第9課・第10課ごとに独立して記録されます）。
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 先生向け ================= -->
+    <div id="sec-teacher" class="hidden">
+      <div class="card">
+        <h2>1. 学生への配布URLと課の直接指定</h2>
+        <ul class="step-list">
+          <li><strong>基本URL（全課共通）</strong>：<code>https://（ユーザー名）.github.io/（リポジトリ名）/</code></li>
+          <li><strong>特定の課を直接開かせるURL</strong>：
+            <ul>
+              <li>第1課：<code>.../?lesson=1</code></li>
+              <li>第9課：<code>.../?lesson=9</code></li>
+              <li>第10課：<code>.../?lesson=10</code></li>
+            </ul>
+          </li>
+          <li><strong>先生向けマニュアルのブックマーク</strong>：<code>.../manual.html?for=teacher</code></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. 教室プロジェクターでの「🖼️ 授業で見せる絵」活用術</h2>
+        <ul class="step-list">
+          <li>初期表示は教室の後方からも見やすい <strong><code>表示数：1枚（大きく1枚ずつ）</code></strong> になっています。</li>
+          <li>2つの表現を見比べたいときは <strong><code>表示数：2枚（大きく2枚ずつ）</code></strong> に切り替えられます。</li>
+          <li>右上の <strong><code>⛶ 全画面で映す</code></strong> を押すと、余分なメニューが消えてスライド同様に大きく投影できます。</li>
+          <li><strong>キーボード／プレゼンター操作</strong>：<code>←</code> / <code>→</code> キーで前後の絵へ移動、<code>Space</code> キーで中国語の表示切替＆自動読み上げができます。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>3. おすすめの授業進行（90分モデル）＆LMS回収サイクル</h2>
+        <table>
+          <thead><tr><th>時間帯</th><th>使う機能</th><th>活動内容</th></tr></thead>
           <tbody>
-            <tr><th>📖 本文会話</th><td>公式音声の再生・1文タップ読み上げ・ピンイン/日本語訳ON/OFF。セリフ下の<strong>青い文法タグ</strong>を押すと文法要点へ直接ジャンプします。</td></tr>
-            <tr><th>📘 文法要点</th><td>第9課（6項目）・第10課（5項目）の公式音声付き解説と練習ドリル。オレンジのボタンから本文へ戻れます。</td></tr>
-            <tr><th>🎮 状況ミニゲーム</th><td>王爱力とのチャット形式で、成人の日（第9課）や期末試験『压力山大』（第10課）のミッションを解くゲーム！100点＆棒棒スタンプを狙おう！</td></tr>
-            <tr><th>🖼️ 授業で見せる絵</th><td>イラストだけを見て中国語を声に出すフラッシュカード。押すと文字・ピンイン・意味が出て読み上げます。</td></tr>
-            <tr><th>🤝 ペアワーク A/B</th><td>隣の席の人とA役・B役に分かれ、黄色の「？」欄を中国語で聞き合って表を完成させます。</td></tr>
-            <tr><th>🎤 台本で話す</th><td>Lv.1（見て言う）→ Lv.2（拼音なし）→ Lv.3（日本語だけ）の3段階。「🎤声でチェック」で文字色分け＆ピンイン発音アドバイスが出ます。</td></tr>
-            <tr><th>🃏 単語・AI TODO</th><td>4語チャンク単語テスト＋HSK/中検観点入りのAIプロンプト1クリックコピー＋Can-Doふりかえり提出コピー。</td></tr>
+            <tr><td>授業前（予習）</td><td>📘 ① 授業の前</td><td>単語カード＋1分文法＋確認クイズ（60%以上）を各自実施</td></tr>
+            <tr><td>導入（15分）</td><td>🖼️ 見せる絵（1枚/2枚）</td><td>プロジェクター投影で絵を見て口頭発話 → タップで正解＆音声確認</td></tr>
+            <tr><td>展開（20分）</td><td>⚡ 置き換えボード</td><td>色分けスロットを入れ替えながらクラス全体で速問即答練習</td></tr>
+            <tr><td>ペア活動（30分）</td><td>🎮 汎用ゲーム3種</td><td>状況会話・神経衰弱で慣れた後、ペア採点バトル（A・B役交代）</td></tr>
+            <tr><td>定着・提出（授業後）</td><td>🌙 ③ 授業の後</td><td>台本スピーキング → AIロールプレイ／作文添削 → LMSへ一括コピー提出</td></tr>
           </tbody>
         </table>
-      </article>
-    </section>
-
-    <section id="secTeacher" style="display:none;">
-      <div class="lesson-hero">
-        <div>
-          <span class="hero-badge">👩‍🏫 先生方向けガイド</span>
-          <h1 class="hero-zh" style="font-size:1.45rem;">授業進行・プロジェクター投影・小テスト自動作成</h1>
-          <p class="hero-ja">URLを共有するだけで反転授業・ペアワーク・試験作成（PDF/Word）まで完結します。</p>
+        <div class="tip">
+          <strong>サーバー費0円・個人情報安全な成績回収：</strong><br>
+          学生には <code>📤 大学LMS提出用レポートを一括コピー</code> で大学の既存LMS（Classroom / Moodle / Teams）へ提出させます。また、先生の端末で口頭試問や巡回採点を行う場合は <code>📥 学習＆採点履歴をCSVダウンロード（Excel対応）</code> で、<strong>予習クイズ・状況会話・神経衰弱・ペア採点</strong>をまとめてExcelに取り込めます。
         </div>
-        <img src="assets/img/l10_scene.jpg" alt="場面イラスト" class="hero-scene-img" />
       </div>
 
-      <article class="card">
-        <div class="card-header"><h2 class="card-title">🏫 授業での実践ステップ</h2></div>
-        <div class="step-grid">
-          <div class="step-card"><span class="step-num">導入（5分）</span><h3>🖼️ 授業で見せる絵（全画面）</h3><p>プロジェクターで「⛶全画面」＋「🙈全部かくす」にし、絵から中国語を引き出す口頭ドリルを実施します。</p></div>
-          <div class="step-card"><span class="step-num">展開（20分）</span><h3>📖 本文 ⇔ 📘 文法要点</h3><p>公式音声で本文を確認し、青い文法タグで該当文法へジャンプしてPPTと同じ例文・疑問文練習を行えます。</p></div>
-          <div class="step-card"><span class="step-num">定着（15分）</span><h3>🎮 ミニゲーム＆🤝 ペアワーク</h3><p>個人でミニゲームを解いたあと、隣同士でスマホのペアワークA/Bでアウトプットします。</p></div>
-          <div class="step-card"><span class="step-num">評価</span><h3>📝 小テスト自動作成</h3><p><code>teacher_exam.html</code> から第9・10課の6形式テストを自動編成し、A4印刷/PDFまたはWordで出力できます。</p></div>
-        </div>
-      </article>
-    </section>
+      <div class="card">
+        <h2>4. 今後、第2課〜第8課を追加する方法（共通テンプレート構造）</h2>
+        <p>このアプリは「プログラム本体（<code>js/app.js</code>）」と「各課のデータ（<code>js/data_l1.js</code> 等）」が完全に分離しています。</p>
+        <ol class="step-list">
+          <li><code>js/data_l1.js</code> をコピーして <code>js/data_l2.js</code> を作り、中身を第2課の単語・文法・クイズ・置き換え・ゲームデータに差し替えます。</li>
+          <li><code>index.html</code> の下部で <code>&lt;script src="js/data_l2.js"&gt;&lt;/script&gt;</code> を1行読み込むだけで、上部の課切替バー・3フェーズ・汎用ゲーム3種・LMS提出まですべて自動で有効になります。</li>
+        </ol>
+      </div>
+    </div>
   </main>
-
-  <footer class="footer">『バンバン！中国語』第9課・第10課 Webアプリ 使用手引きマニュアル</footer>
-  <div class="toast" id="toast"></div>
 
   <script>
     (function () {
-      const ts = document.getElementById("tabStudent"), tt = document.getElementById("tabTeacher");
-      const ss = document.getElementById("secStudent"), st = document.getElementById("secTeacher");
-      const m = document.getElementById("manualMascot");
-      function setRole(role) {
+      const tabStu = document.getElementById("tab-student");
+      const tabTch = document.getElementById("tab-teacher");
+      const secStu = document.getElementById("sec-student");
+      const secTch = document.getElementById("sec-teacher");
+
+      function show(role) {
         const isT = role === "teacher";
-        ss.style.display = isT ? "none" : "block";
-        st.style.display = isT ? "block" : "none";
-        document.body.classList.toggle("mode-bunpo", isT);
-        document.body.classList.toggle("mode-kaiwa", !isT);
-        ts.classList.toggle("active-student", !isT);
-        tt.classList.toggle("active-teacher", isT);
-        m.src = isT ? "assets/img/aili.jpg" : "assets/img/narumi.jpg";
+        tabStu.setAttribute("aria-selected", isT ? "false" : "true");
+        tabTch.setAttribute("aria-selected", isT ? "true" : "false");
+        secStu.classList.toggle("hidden", isT);
+        secTch.classList.toggle("hidden", !isT);
       }
-      ts.addEventListener("click", () => setRole("student"));
-      tt.addEventListener("click", () => setRole("teacher"));
-      document.getElementById("btnPrintManual").addEventListener("click", () => window.print());
-      const p = new URLSearchParams(window.location.search);
-      if (p.get("for") === "teacher" || p.get("for") === "t") setRole("teacher");
+
+      tabStu.addEventListener("click", () => show("student"));
+      tabTch.addEventListener("click", () => show("teacher"));
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("for") === "teacher") show("teacher");
     })();
   </script>
 </body>
