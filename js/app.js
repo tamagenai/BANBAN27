@@ -878,7 +878,25 @@
    * ========================================================= */
   function renderGamesHub(stage) {
     const g = state.activeGame;
+    const canvasMetaMap = {
+      1: { title: "🎓 留学生歓迎パーティー・専攻テーブル案内", desc: "初期設定「音だけ（リスニング優先）」＋ 効果音合成 ＋ 全3ラウンド（不是ひっかけ付き）！" },
+      9: { title: "👘 成人の日＆休み計画・準備ステーション案内", desc: "快要…了・打算・把構文・離合動詞を聴き分けて4つのステーションへドラッグ＆タップ！" },
+      10: { title: "🏔️ 期末テスト『压力山大』お悩み＆アドバイス仕分け", desc: "好像・为了・有点儿 vs 一点儿・像…一样・越…越…を聴き分けて4つのブースへ案内！" }
+    };
+    const cm = canvasMetaMap[state.lessonNum];
+    const canvasBanner = cm
+      ? `<div class="card" style="background:linear-gradient(135deg,#fff7ed 0%,#f0fdfa 100%);border:2px solid #fdba74;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+          <div>
+            <span class="badge badge-p2">🌟 第${state.lessonNum}課 2D Canvas 案内ゲーム</span>
+            <h3 style="margin:6px 0 2px;font-size:1.08rem;">${cm.title}</h3>
+            <p style="margin:0;font-size:0.84rem;color:var(--text-sub);">${cm.desc}成績はCSVに自動記録されます。</p>
+          </div>
+          <a href="game.html?lesson=${state.lessonNum}" class="btn btn-p2 btn-lg" style="text-decoration:none;">🚀 2D案内ゲームをプレイ →</a>
+        </div>`
+      : "";
+
     stage.innerHTML = `
+      ${canvasBanner}
       <div class="game-switcher" role="tablist">
         <button type="button" class="game-tab" data-gtab="situation" aria-selected="${g === "situation"}">
           <strong>① 状況会話ミニゲーム</strong><br>
