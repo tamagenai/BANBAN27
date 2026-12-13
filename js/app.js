@@ -163,7 +163,7 @@
     p2: [
       { id: "pictures", label: "🖼️ 授業で見せる絵（1/2枚）" },
       { id: "drills", label: "⚡ 置き換えボード" },
-      { id: "games", label: "🎮 汎用ゲーム3種" }
+      { id: "games", label: "🎮 演習ゲーム3種" }
     ],
     p3: [
       { id: "speaking", label: "🎤 台本で話す（4段階）" },
@@ -205,7 +205,7 @@
     const total = Object.keys(state.todos).length;
     const done = Object.values(state.todos).filter(Boolean).length;
     const pill = document.getElementById("todo-progress-pill");
-    if (pill) pill.textContent = `✅ TODO達成 ${done} / ${total}`;
+    if (pill) pill.textContent = `✅ 学習進捗 ${done} / ${total}`;
 
     ["p1", "p2", "p3"].forEach((ph) => {
       const ids = PHASE_TABS[ph].map((t) => t.id);
@@ -295,7 +295,7 @@
         <img class="hero-scene" src="${esc(lesson.meta.sceneImg)}" alt="${esc(lesson.meta.titleZh)}" />
         <div>
           <div class="badge-row">
-            <span class="badge badge-p2">📘 ${esc(lesson.meta.lessonLabel)} プロトタイプ</span>
+            <span class="badge badge-p2">📘 ${esc(lesson.meta.lessonLabel)}</span>
             <span class="badge badge-p1">🎯 ${esc(lesson.meta.cefr)}</span>
           </div>
           <h1 class="hero-zh">${esc(lesson.meta.titleZh)}</h1>
@@ -422,7 +422,7 @@
     stage.querySelector("#btn-v-done")?.addEventListener("click", () => {
       markTodo("vocab");
       renderSubtabs();
-      toast("✅ 予習TODO「単語カード」を完了しました！");
+      toast("✅ 予習ステップ「単語カード」を完了しました！");
     });
     stage.querySelectorAll("[data-speak]").forEach((b) => {
       b.addEventListener("click", (e) => VOICE?.speakZh(b.dataset.speak, { btnEl: e.currentTarget }));
@@ -504,7 +504,7 @@
           <p style="color:var(--text-sub);">${passed ? "これで「① 授業の前（予習）」の準備バッチリです！次は「② 授業中」へ進めます。" : "間違えたポイントを確認してもう一度挑戦しましょう。"}</p>
           <div class="toolbar-group" style="justify-content:center;margin-top:16px;">
             <button type="button" class="btn" id="btn-q-retry">🔁 もう一度挑戦</button>
-            <button type="button" class="btn btn-p2" id="btn-goto-p2">🏫 ② 授業中（教室 TODO）へ進む →</button>
+            <button type="button" class="btn btn-p2" id="btn-goto-p2">🏫 ② 授業中（教室アクティビティ）へ進む →</button>
           </div>
         </div>
       `;
@@ -799,7 +799,7 @@
             <button type="button" class="btn btn-p2" id="btn-d-shuf-all">🎰 全文まとめてシャッフル</button>
             <button type="button" class="toggle-chip ${state.maskDrillB ? "active" : ""}" id="btn-d-mask">🙈 Bの答えを隠す（即答練習）</button>
           </div>
-          <button type="button" class="btn btn-p3 btn-sm" id="btn-d-to-games">🎮 汎用ゲーム3種へ →</button>
+          <button type="button" class="btn btn-p3 btn-sm" id="btn-d-to-games">🎮 演習ゲーム3種へ →</button>
         </div>
         ${cards}
       </div>
@@ -1333,7 +1333,7 @@
 
     stage.innerHTML = `
       <div class="card">
-        <span class="badge badge-p3">🤖 AI TODO①：会話ロールプレイ（API課金ゼロ・外部AI連携）</span>
+        <span class="badge badge-p3">🤖 AI練習①：会話ロールプレイ（外部AI連携）</span>
         <h3 style="margin:6px 0 8px;">${esc(L().meta.lessonLabel)} 既習範囲限定・ロールプレイ用プロンプト</h3>
         <div class="prompt-box">${esc(ai.roleplayPrompt)}</div>
         <div class="toolbar-group" style="margin-top:12px;">
@@ -1345,7 +1345,7 @@
       </div>
 
       <div class="card">
-        <span class="badge badge-p1">✍️ AI TODO②：練習2 書いてAI添削 → 先生へ提出</span>
+        <span class="badge badge-p1">✍️ AI練習②：テーマ作文のAI添削 → 先生へ提出</span>
         <h3 style="margin:6px 0 6px;">${esc(L().meta.lessonLabel)} テーマ作文を書こう（3〜5文）</h3>
         <p style="margin:0 0 10px;font-size:0.86rem;color:var(--text-sub);">${esc(ai.writingGuide)}</p>
         <div style="margin-bottom:8px;">
@@ -1421,9 +1421,9 @@
     return [
       `【バンバン！中国語 ${lesson.meta.lessonLabel}「${lesson.meta.titleZh}」学習提出レポート】`,
       `学籍番号：${state.studentId || "（未入力）"}　氏名：${state.studentName || "（未入力）"}`,
-      `TODO達成：${todoDone} / 9`,
+      `学習進捗：${todoDone} / 9`,
       `予習クイズ最高点：${state.preQuizBest !== null ? state.preQuizBest + "点" : "未受験"}`,
-      `汎用ゲーム記録：状況会話 ${getSituationSummaryText()} ／ 神経衰弱 ${getMemorySummaryText()} ／ ペア採点 ${state.battleBest !== null ? state.battleBest + "点" : "未実施"}`,
+      `演習ゲーム記録：状況会話 ${getSituationSummaryText()} ／ 神経衰弱 ${getMemorySummaryText()} ／ ペア採点 ${state.battleBest !== null ? state.battleBest + "点" : "未実施"}`,
       `■ Can-Do 自己評価：\n${candoLines}`,
       `■ 自己紹介作文（AI添削）：\n${state.aiEssay || "（未入力）"}`,
       state.aiFeedback ? `■ AI添削メモ：\n${state.aiFeedback}` : "",
@@ -1496,7 +1496,7 @@
 
     stage.innerHTML = `
       <div class="card">
-        <span class="badge badge-p3">📤 ステップ3：大学LMS × 提出コピー × CSV集計</span>
+        <span class="badge badge-p3">📤 学習記録の提出・集計（大学LMS × CSV）</span>
         <h2 style="margin:6px 0 12px;font-size:1.2rem;">Can-Do 自己評価・不明点メモ・LMS一括提出</h2>
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:16px;">

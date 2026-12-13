@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>バンバン！中国語 TODO型3フェーズ学習アプリ（第1課・第9課・第10課）</title>
+  <title>バンバン！中国語 インタラクティブ学習Web（第1課・第9課・第10課）</title>
   <link rel="stylesheet" href="css/style.css?v=2" />
 </head>
 <body>
@@ -12,8 +12,8 @@
       <div class="brand">
         <img class="brand-avatar" src="assets/img/narumi.jpg" alt="田中成美" />
         <div>
-          <div class="brand-title">バンバン！中国語（TODO型・3フェーズ版）</div>
-          <div class="brand-sub">第1課・第9課・第10課 ｜ 3フェーズ × 汎用ゲーム3種 × LMS・CSV連携</div>
+          <div class="brand-title">バンバン！中国語 インタラクティブ学習Web</div>
+          <div class="brand-sub">第1課・第9課・第10課 ｜ 3ステップ学習 × 演習ゲーム3種 × LMS・CSV連携</div>
         </div>
       </div>
       <div class="topbar-controls">
@@ -24,7 +24,7 @@
         </div>
         <button type="button" id="btn-stop-audio" class="tool-btn">■ 停止</button>
         <a href="manual.html" class="tool-btn" style="text-decoration:none;">📘 使い方</a>
-        <span id="todo-progress-pill" class="pill-badge">✅ TODO達成 0 / 9</span>
+        <span id="todo-progress-pill" class="pill-badge">✅ 学習進捗 0 / 9</span>
       </div>
     </div>
   </header>
@@ -36,19 +36,19 @@
     <!-- Hero -->
     <section id="lesson-hero" class="lesson-hero"></section>
 
-    <!-- Step 1: 3-Phase Stepper -->
-    <nav class="phase-bar" role="tablist" aria-label="3フェーズ学習ステップ">
+    <!-- 3-Step Learning Bar -->
+    <nav class="phase-bar" role="tablist" aria-label="3ステップ学習">
       <button type="button" class="phase-btn" role="tab" data-phase="p1" aria-selected="true">
         <div>
-          <span class="phase-title">📘 ① 授業の前（予習 TODO）</span>
+          <span class="phase-title">📘 ① 授業の前（予習ステップ）</span>
           <span class="phase-desc">単語カード・1分文法・確認クイズ</span>
         </div>
         <span id="p1-count" class="phase-count">0/3</span>
       </button>
       <button type="button" class="phase-btn" role="tab" data-phase="p2" aria-selected="false">
         <div>
-          <span class="phase-title">🏫 ② 授業中（教室 TODO）</span>
-          <span class="phase-desc">見せる絵(1/2枚)・置き換え・汎用ゲーム3種</span>
+          <span class="phase-title">🏫 ② 授業中（教室アクティビティ）</span>
+          <span class="phase-desc">見せる絵(1/2枚)・置き換え・演習ゲーム3種</span>
         </div>
         <span id="p2-count" class="phase-count">0/3</span>
       </button>
@@ -67,8 +67,7 @@
     <!-- Dynamic Workspace -->
     <section id="stage-content"></section>
 
-    <footer style="margin-top:36px;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:0.82rem;color:var(--text-muted);">
-      <span>『バンバン！中国語』TODO型・3フェーズ統合版（第1課・第9課・第10課）— サーバー不要・GitHub Pages対応</span>
+    <footer style="margin-top:36px;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:10px;font-size:0.82rem;color:var(--text-muted);">
       <div>
         <a href="manual.html" style="color:var(--p2);font-weight:700;text-decoration:none;">🎓 学生向け使い方</a> ｜
         <a href="manual.html?for=teacher" style="color:var(--p3);font-weight:700;text-decoration:none;">👩‍🏫 先生向けガイド</a>
@@ -84,6 +83,6 @@
   <script src="js/data_l1.js?v=1"></script>
   <script src="js/data_l9.js?v=1"></script>
   <script src="js/data_l10.js?v=1"></script>
-  <script src="js/app.js?v=3"></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>
